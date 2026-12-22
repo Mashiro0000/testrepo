@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Eco house on 3 katha</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0;background:#1f3a2c;color:#fff;font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:28px;line-height:1.05;margin:0}h2{font-size:24px;line-height:1.15;margin:0 0 10px}p{margin:0;color:#d5dfd6}.w{max-width:1240px;margin:auto;padding:14px 16px}
+button{font:600 16px/1.2 "DM Sans",system-ui,sans-serif;min-height:48px;border:2px solid #6d8a78;border-radius:10px;background:none;color:#fff;padding:6px 12px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}button[aria-pressed=true]{background:#ffcf6b;border-color:#ffcf6b;color:#1d2622}button:active{background:#ffcf6b;color:#1d2622}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style></head><body>
+<style>nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}nav button{padding:6px}</style>
+<div class="w"><h1>Eco house on 3 katha</h1><nav id="m"><button>Whole house</button><button>Rooms, open</button><button>House only</button></nav></div>
+<style>#box{position:relative;height:min(62vh,720px);background:#dfe6e2 url(poster.jpg) center/cover}#box:fullscreen{height:100%}model-viewer{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(#cfe0e8,#efe9dc);opacity:0;--poster-color:transparent;--progress-bar-height:0}model-viewer.on{opacity:1}
+#ar{position:absolute;right:12px;top:12px;background:#c4683f;border:0;font-size:17px;padding:0 18px}
+#s{position:absolute;left:12px;top:12px;background:#1d2622;color:#fff;padding:8px 14px;border-radius:8px;font-weight:600}#s:empty{display:none}
+.p{position:absolute;bottom:12px;display:grid;gap:6px}.p button{width:52px;height:52px;padding:0;background:#1d2622d9;border-color:#ffffff40;display:grid;place-items:center}.p button:active{background:#ffcf6b}.p svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#pad{left:12px;grid-template-columns:repeat(3,52px)}#pad [data-a=up]{grid-column:2}#pad [data-a=left]{grid-column:1}#zm{right:12px}</style>
+<div id="box"><model-viewer id="v" alt="3D model of a three storey eco house" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls touch-action="none" interaction-prompt="none" interpolation-decay="70" orbit-sensitivity="0.5" disable-tap field-of-view="30deg" min-field-of-view="30deg" max-field-of-view="30deg"><button slot="ar-button" id="ar">See it in my space</button></model-viewer>
+<div class="p" id="pad"><button data-a="up" aria-label="See from higher"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button data-a="left" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-a="down" aria-label="See from lower"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><button data-a="right" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="p" id="zm"><button data-a="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-a="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<p id="s" role="status">Loading the 3D house</p></div>
+<style>#q{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}</style>
+<div class="w"><div id="q"></div><p>One finger turns the house. Two fingers zoom and slide it. Lost? Tap any view above.</p><p><b>AR:</b> open this page in Chrome on an AR-ready Android phone and tap See it in my space. House only stands at real size, so use it outdoors.</p></div>
+<script type="module" src="model-viewer.min.js"></script>
+<script>{
+// view: [name, turn deg, tilt deg, distance m, look-at point]
+const h=[-.046,.12,.116],r=[0,5.6,0];
+const M=[{f:'house_tabletop.gltf',min:.25,max:2.2,v:[['Front corner',35,64,.8,h],['Front',0,76,.75,h],['Side',90,72,.8,h],['Back',180,66,.85,h],['Terrace',20,42,.45,[-.04,.22,.11]],['Whole plot',30,40,1.6,[0,0,0]]]},
+{f:'rooms_open.gltf',min:.16,max:1.8,v:[['All floors',0,38,.95,[0,0,0]],['Storage',0,34,.46,[-.22,.02,0]],['First floor',0,34,.46,[0,.02,0]],['Second floor',0,34,.46,[.22,.02,0]]]},
+{f:'house_lifesize.gltf',min:9,max:80,v:[['Front corner',35,72,34,r],['Front',0,80,32,r],['Side',90,76,34,r],['Back',180,72,34,r],['Terrace',20,42,21,[0,10.5,0]]]}];
+const $=i=>document.getElementById(i),v=$('v'),B=[...$('m').children];let cur=0;
+const asp=()=>Math.max(1,1.05/(v.clientWidth/v.clientHeight||1));
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+let T=0,P=60,D=1;
+const put=()=>v.setAttribute('camera-orbit',`${T}deg ${P}deg ${D}m`);
+const read=()=>{const o=v.getCameraOrbit();T=o.theta*180/Math.PI;P=o.phi*180/Math.PI;D=o.radius};
+const view=(i,jump)=>{const[,t,p,d,c]=M[cur].v[i];v.resetTurntableRotation?.(0);v.setAttribute('camera-target',c.map(x=>x+'m').join(' '));let a=t;if(!jump&&v.loaded){read();while(a-T>180)a-=360;while(a-T<-180)a+=360}T=a;P=p;D=Math.min(d*asp(),M[cur].max);put();if(jump&&v.jumpCameraToGoal)v.jumpCameraToGoal();[...$('q').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j))};
+const U={},say=t=>$('s').textContent=t;
+const fail=()=>{v.classList.remove('on');say('3D could not load here. Try opening the page in Chrome.')};
+const load=i=>v.setAttribute('src',M[i].f);
+const go=i=>{cur=i;const m=M[i];v.setAttribute('ar-scale',i===2?'fixed':'auto');$('s').textContent='Loading the 3D house';v.setAttribute('min-camera-orbit',`auto 4deg ${m.min}m`);v.setAttribute('max-camera-orbit',`auto 88deg ${m.max}m`);load(i);$('q').replaceChildren(...m.v.map((x,j)=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>view(j);return b}));view(0,true);B.forEach((b,j)=>b.setAttribute('aria-pressed',i==j))};
+const act={left:()=>T+=4,right:()=>T-=4,up:()=>P=clamp(P-3,4,88),down:()=>P=clamp(P+3,4,88),in:()=>D=clamp(D*.93,M[cur].min,M[cur].max),out:()=>D=clamp(D*1.075,M[cur].min,M[cur].max)};
+document.querySelectorAll('[data-a]').forEach(b=>{let k;const f=()=>{act[b.dataset.a]();put()},stop=()=>{clearInterval(k);k=0};
+b.addEventListener('pointerdown',e=>{if(!v.loaded||k)return;e.preventDefault();read();f();f();k=setInterval(f,60)});for(const n of['pointerup','pointercancel','pointerleave'])b.addEventListener(n,stop);b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('click',e=>{if(e.detail===0&&v.loaded){read();f();f()}})});
+v.addEventListener('camera-change',e=>{if(e.detail.source==='user-interaction')[...$('q').children].forEach(b=>b.setAttribute('aria-pressed',false))});
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():$('box').requestFullscreen?.();p?.catch?.(()=>{})};if(!document.fullscreenEnabled)$('full').hidden=true,$('full').style.display='none';
+v.addEventListener('progress',e=>{const p=Math.round(e.detail.totalProgress*100);if(p<100)say('Loading the 3D house '+p+'%')});
+v.addEventListener('ar-status',e=>{if(e.detail.status==='failed')say('AR could not start. Check that Google Play Services for AR is installed.')});
+v.addEventListener('load',()=>{v.classList.add('on');$('s').textContent=''});
+v.addEventListener('error',fail);
+B.forEach((b,i)=>b.onclick=()=>go(i));go(0);
+}</script></body></html>
